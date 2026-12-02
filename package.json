@@ -24,7 +24,7 @@
   "pnpm": {
     "overrides": {
       "handlebars": ">=4.7.10",
-      "@xmldom/xmldom": ">=0.8.15",
+      "@xmldom/xmldom": ">=0.8.15 <0.9.0",
       "fast-xml-parser": ">=5.12.0",
       "sharp": "0.33.5"
     }
