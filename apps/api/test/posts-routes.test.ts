@@ -294,3 +294,18 @@ describe('author ownership on GET /:id, GET /:id/revisions, POST /:id/duplicate 
     expect(prisma.post.create).toHaveBeenCalled();
   });
 });
+
+describe('PATCH /api/posts/:id does not wipe content', () => {
+  it('leaves content untouched when the payload omits it', async () => {
+    prisma.post.findUnique.mockResolvedValueOnce({ ...existing, content: '<p>body</p>' });
+    await patch({ status: 'published' });
+    const data = prisma.post.update.mock.calls[0][0].data;
+    expect('content' in data).toBe(false);
+  });
+
+  it('still updates content when provided', async () => {
+    prisma.post.findUnique.mockResolvedValueOnce(existing);
+    await patch({ content: '<p>new</p>' });
+    expect(prisma.post.update.mock.calls[0][0].data.content).toBe('<p>new</p>');
+  });
+});

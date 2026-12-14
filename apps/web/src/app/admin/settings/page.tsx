@@ -18,6 +18,7 @@ function revalidateSiteSettings() {
 import { useAuth } from '@/lib/auth';
 import { NavMenuEditor } from '@/components/admin/NavMenuEditor';
 import type { NavItem } from '@/lib/site-settings';
+import { FONT_PRESETS, TITLE_SIZE_RANGE, BODY_SIZE_RANGE } from '@/lib/typography';
 
 function migrateNavItems(items: any[]): NavItem[] {
   if (!Array.isArray(items)) return [];
@@ -79,6 +80,10 @@ export default function SettingsPage() {
   const [headerShowTagline, setHeaderShowTagline] = useState(false);
   const [headerShowEditors, setHeaderShowEditors] = useState(false);
   const [siteTheme, setSiteTheme] = useState('default');
+  const [fontHeading, setFontHeading] = useState('');
+  const [fontBody, setFontBody] = useState('');
+  const [fontTitleSize, setFontTitleSize] = useState('');
+  const [fontBodySize, setFontBodySize] = useState('');
   const [siteLang, setSiteLang] = useState('en');
   const [footerText, setFooterText] = useState('');
   const [googleTagId, setGoogleTagId] = useState('');
@@ -176,6 +181,10 @@ export default function SettingsPage() {
       setHeaderShowTagline(s.header_show_tagline === 'true');
       setHeaderShowEditors(s.header_show_editors === 'true');
       setSiteTheme(s.site_theme || 'default');
+      setFontHeading(s.font_heading || '');
+      setFontBody(s.font_body || '');
+      setFontTitleSize(s.font_title_size || '');
+      setFontBodySize(s.font_body_size || '');
       setSiteLang(s.site_lang || 'en');
       setFooterText(s.footer_text || '');
       setGoogleTagId(s.google_tag_id || '');
@@ -257,6 +266,10 @@ export default function SettingsPage() {
         header_show_tagline: String(headerShowTagline),
         header_show_editors: String(headerShowEditors),
         site_theme: siteTheme,
+        font_heading: fontHeading,
+        font_body: fontBody,
+        font_title_size: fontTitleSize.trim(),
+        font_body_size: fontBodySize.trim(),
         site_lang: siteLang,
         footer_text: footerText,
         google_tag_id: googleTagId.trim(),
@@ -643,6 +656,42 @@ export default function SettingsPage() {
                 <Label htmlFor="header-show-editors" className="text-xs cursor-pointer">
                   Show editors line in site header (uses the editors list set below under Newsletter)
                 </Label>
+              </div>
+            </div>
+
+            {/* Typography */}
+            <div className="space-y-3 rounded-md border border-border p-3">
+              <div>
+                <Label className="text-xs font-semibold">Typography</Label>
+                <p className="text-xs text-muted-foreground">Overrides the theme&apos;s fonts and article sizes on the public site. Leave on &ldquo;Theme default&rdquo; / empty to keep the theme&apos;s own look.</p>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="space-y-1">
+                  <Label htmlFor="font-heading" className="text-xs">Title / heading font</Label>
+                  <select id="font-heading" value={fontHeading} onChange={(e) => setFontHeading(e.target.value)}
+                    className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm">
+                    <option value="">Theme default</option>
+                    {Object.entries(FONT_PRESETS).map(([id, f]) => <option key={id} value={id}>{f.label}</option>)}
+                  </select>
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="font-body" className="text-xs">Text (body) font</Label>
+                  <select id="font-body" value={fontBody} onChange={(e) => setFontBody(e.target.value)}
+                    className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm">
+                    <option value="">Theme default</option>
+                    {Object.entries(FONT_PRESETS).map(([id, f]) => <option key={id} value={id}>{f.label}</option>)}
+                  </select>
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="font-title-size" className="text-xs">Article title size (px, {TITLE_SIZE_RANGE.min}–{TITLE_SIZE_RANGE.max})</Label>
+                  <Input id="font-title-size" type="number" inputMode="numeric" min={TITLE_SIZE_RANGE.min} max={TITLE_SIZE_RANGE.max}
+                    placeholder="Theme default" value={fontTitleSize} onChange={(e) => setFontTitleSize(e.target.value)} />
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="font-body-size" className="text-xs">Article text size (px, {BODY_SIZE_RANGE.min}–{BODY_SIZE_RANGE.max})</Label>
+                  <Input id="font-body-size" type="number" inputMode="numeric" min={BODY_SIZE_RANGE.min} max={BODY_SIZE_RANGE.max}
+                    placeholder="Theme default" value={fontBodySize} onChange={(e) => setFontBodySize(e.target.value)} />
+                </div>
               </div>
             </div>
 

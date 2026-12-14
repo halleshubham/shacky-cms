@@ -4,6 +4,7 @@ import { PublicFooter } from '@/components/public/PublicFooter';
 import { DownloadGate } from '@/components/public/DownloadGate';
 import { getSiteSettings } from '@/lib/site-settings';
 import { uiStrings } from '@/lib/ui-strings';
+import { typographyCss } from '@/lib/typography';
 
 const API = process.env.API_INTERNAL_URL || process.env.NEXT_PUBLIC_API_URL;
 
@@ -24,11 +25,15 @@ export default async function PublicLayout({ children }: { children: React.React
 
   const tagId = /^[A-Za-z]{1,3}-[A-Za-z0-9]{4,20}$/.test((settings.google_tag_id || '').trim()) ? settings.google_tag_id!.trim() : '';
 
+  const typoCss = typographyCss(settings);
+
   return (
     <div
       className="min-h-screen flex flex-col bg-background text-foreground"
       data-theme={settings.site_theme || 'default'}
+      data-site-typography
     >
+      {typoCss && <style dangerouslySetInnerHTML={{ __html: typoCss }} />}
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
         {uiStrings(settings.site_lang).skipToContent}
       </a>

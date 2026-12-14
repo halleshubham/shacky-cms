@@ -38,7 +38,7 @@ const PUBLIC_KEYS = [
   'header_show_title', 'header_show_tagline', 'header_show_editors',
   'newsletter_tagline', 'newsletter_editors',
   'homepage_sections',
-  'site_theme', 'footer_text', 'footer_show_publication',
+  'site_theme', 'font_heading', 'font_body', 'font_title_size', 'font_body_size', 'footer_text', 'footer_show_publication',
   'google_tag_id', 'google_site_verification',
   'social_facebook', 'social_instagram', 'social_whatsapp',
   'social_telegram', 'social_youtube', 'social_x',
