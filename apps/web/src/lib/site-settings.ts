@@ -12,6 +12,11 @@ export interface SiteSettings {
   site_icon?: string;
   /** Public-site theme id (see apps/web/src/styles/themes). Empty/'default' = original look. */
   site_theme?: string;
+  /** Typography overrides (see lib/typography.ts). Empty = theme default. */
+  font_heading?: string;
+  font_body?: string;
+  font_title_size?: string;
+  font_body_size?: string;
   /** BCP-47 language of the UI chrome (en | mr | hi). Drives <html lang> and UI strings. */
   site_lang?: string;
   footer_text?: string;

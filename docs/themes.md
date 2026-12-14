@@ -55,3 +55,12 @@ media migration (Admin → Migration) has run.
 `/<slug>` resolves to a CMS page when no post has that slug (posts still 301 to
 `/articles/<slug>`), so navigation items of type *Page* and legacy WordPress page URLs such
 as `/posters/` work.
+
+## Typography overrides
+
+**Admin → Settings → Site & Branding → Typography** lets a site override its theme's fonts and
+article sizes without editing CSS. Settings: `font_heading`, `font_body` (preset ids from
+`apps/web/src/lib/typography.ts`), `font_title_size` (article title, 20–72 px) and
+`font_body_size` (article text, 14–28 px). Empty = the theme's own typography. Values are
+whitelisted/clamped and emitted as a scoped `<style>` under `[data-site-typography]` in the
+public layout. Fonts must already be loaded in `app/layout.tsx` (preset list = loaded faces).

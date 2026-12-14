@@ -17,7 +17,9 @@ import { sanitizePostContent } from '../utils/sanitizeHtml.js';
 const postBodySchema = z.object({
   title: z.string().min(1),
   slug: z.string().optional(),
-  content: z.string().default(''),
+  // No .default('') here: Zod applies defaults even under .partial(), so a PATCH that
+  // omitted `content` would silently wipe the post body. POST defaults it explicitly below.
+  content: z.string().optional(),
   excerpt: z.string().optional().nullable(),
   status: z.enum(['draft', 'scheduled', 'published']).optional(),
   isFeatured: z.boolean().optional(),
@@ -173,7 +175,7 @@ const postsRoutes: FastifyPluginAsync = async (fastify) => {
       data: {
         title: body.title,
         slug,
-        content: sanitizePostContent(body.content),
+        content: sanitizePostContent(body.content ?? ''),
         excerpt: body.excerpt,
         status: (body.status || 'draft') as any,
         isFeatured: body.isFeatured ?? false,
