@@ -123,16 +123,20 @@ const nextConfig = {
           // doesn't cover: script-src/connect-src can no longer point at an
           // attacker's own domain, which is what turns a stored-XSS payload
           // into exfiltration or a remote-script payload in the first place.
+          // translate.google.com / translate.googleapis.com / gstatic are the
+          // Google Translate widget (articles/[slug] loads its element.js for
+          // the Translate: मराठी/हिन्दी buttons); without them the buttons only
+          // set the googtrans cookie and nothing is ever translated.
           {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com",
-              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com",
+              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://translate.googleapis.com https://www.gstatic.com",
               "img-src 'self' data: https:",
               "font-src 'self' https://fonts.gstatic.com data:",
-              "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
-              "frame-src 'self' https://www.youtube.com https://player.vimeo.com",
+              "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://translate.googleapis.com https://translate-pa.googleapis.com",
+              "frame-src 'self' https://www.youtube.com https://player.vimeo.com https://translate.google.com",
               "frame-ancestors 'none'",
               "base-uri 'self'",
               "form-action 'self'",
