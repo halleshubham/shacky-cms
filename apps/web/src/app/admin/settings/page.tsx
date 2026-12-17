@@ -86,6 +86,11 @@ export default function SettingsPage() {
   const [fontBodySize, setFontBodySize] = useState('');
   const [siteLang, setSiteLang] = useState('en');
   const [footerText, setFooterText] = useState('');
+  const [locName, setLocName] = useState('');
+  const [locAddress, setLocAddress] = useState('');
+  const [locTimes, setLocTimes] = useState('');
+  const [locLat, setLocLat] = useState('');
+  const [locLng, setLocLng] = useState('');
   const [googleTagId, setGoogleTagId] = useState('');
   const [googleVerification, setGoogleVerification] = useState('');
   const [footerShowPublication, setFooterShowPublication] = useState(true);
@@ -187,6 +192,11 @@ export default function SettingsPage() {
       setFontBodySize(s.font_body_size || '');
       setSiteLang(s.site_lang || 'en');
       setFooterText(s.footer_text || '');
+      setLocName(s.location_name || '');
+      setLocAddress(s.location_address || '');
+      setLocTimes(s.location_meeting_times || '');
+      setLocLat(s.location_lat || '');
+      setLocLng(s.location_lng || '');
       setGoogleTagId(s.google_tag_id || '');
       setGoogleVerification(s.google_site_verification || '');
       setFooterShowPublication(s.footer_show_publication !== 'false');
@@ -272,6 +282,11 @@ export default function SettingsPage() {
         font_body_size: fontBodySize.trim(),
         site_lang: siteLang,
         footer_text: footerText,
+        location_name: locName.trim(),
+        location_address: locAddress.trim(),
+        location_meeting_times: locTimes.trim(),
+        location_lat: locLat.trim(),
+        location_lng: locLng.trim(),
         google_tag_id: googleTagId.trim(),
         google_site_verification: googleVerification.trim(),
         footer_show_publication: String(footerShowPublication),
@@ -724,6 +739,34 @@ export default function SettingsPage() {
                 <Label htmlFor="footer-text" className="text-xs">Footer text</Label>
                 <Input id="footer-text" value={footerText} onChange={(e) => setFooterText(e.target.value)}
                   placeholder="Leave blank for “© year Site name. All rights reserved.”" className="text-sm" />
+              </div>
+              <div className="space-y-3 rounded-md border border-border p-3">
+                <p className="text-xs font-medium">“Visit us” block (footer + map)</p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="space-y-1">
+                    <Label htmlFor="loc-name" className="text-xs">Place name</Label>
+                    <Input id="loc-name" value={locName} onChange={(e) => setLocName(e.target.value)} placeholder="Lokayat Hall" className="text-sm" />
+                  </div>
+                  <div className="space-y-1">
+                    <Label htmlFor="loc-times" className="text-xs">Meeting times</Label>
+                    <Input id="loc-times" value={locTimes} onChange={(e) => setLocTimes(e.target.value)} placeholder="Every Sunday, 5 to 7:30 pm" className="text-sm" />
+                  </div>
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="loc-address" className="text-xs">Address (leave blank to hide the block)</Label>
+                  <Input id="loc-address" value={locAddress} onChange={(e) => setLocAddress(e.target.value)} className="text-sm" />
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="space-y-1">
+                    <Label htmlFor="loc-lat" className="text-xs">Latitude</Label>
+                    <Input id="loc-lat" value={locLat} onChange={(e) => setLocLat(e.target.value)} placeholder="18.509484" className="text-sm" />
+                  </div>
+                  <div className="space-y-1">
+                    <Label htmlFor="loc-lng" className="text-xs">Longitude</Label>
+                    <Input id="loc-lng" value={locLng} onChange={(e) => setLocLng(e.target.value)} placeholder="73.8304743" className="text-sm" />
+                  </div>
+                </div>
+                <p className="text-[11px] text-muted-foreground">Right-click the spot in Google Maps to copy its coordinates. With coordinates set, the footer shows a map and a “Get directions” link.</p>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1">

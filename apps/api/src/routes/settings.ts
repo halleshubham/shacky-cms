@@ -40,6 +40,7 @@ const PUBLIC_KEYS = [
   'homepage_sections',
   'site_theme', 'font_heading', 'font_body', 'font_title_size', 'font_body_size', 'footer_text', 'footer_show_publication',
   'google_tag_id', 'google_site_verification',
+  'location_name', 'location_address', 'location_meeting_times', 'location_lat', 'location_lng',
   'social_facebook', 'social_instagram', 'social_whatsapp',
   'social_telegram', 'social_youtube', 'social_x',
   'download_gate_form', 'download_gate_title', 'download_gate_intro', 'download_gate_consent',
