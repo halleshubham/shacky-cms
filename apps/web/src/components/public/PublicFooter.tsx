@@ -8,7 +8,7 @@ interface PublicFooterProps {
   navItems?: NavItem[];
   categories?: Category[];
   siteName: string;
-  settings?: Pick<SiteSettings, 'social_facebook' | 'social_instagram' | 'social_whatsapp' | 'social_telegram' | 'social_youtube' | 'social_x'>;
+  settings?: Pick<SiteSettings, 'location_name' | 'location_address' | 'location_meeting_times' | 'location_lat' | 'location_lng' | 'social_facebook' | 'social_instagram' | 'social_whatsapp' | 'social_telegram' | 'social_youtube' | 'social_x'>;
   lang?: string;
   /** Overrides the default "© year site. All rights reserved." line. */
   footerText?: string;
@@ -34,6 +34,13 @@ export function PublicFooter({ navItems, categories, siteName, settings, lang, f
   const socialLinks = (Object.keys(SOCIAL_META) as SocialKey[])
     .map((key) => ({ key, url: (settings as any)?.[`social_${key}`] || '' }))
     .filter((l) => l.url);
+
+  const lat = Number(settings?.location_lat);
+  const lng = Number(settings?.location_lng);
+  const hasCoords = Number.isFinite(lat) && Number.isFinite(lng) && !!settings?.location_lat && !!settings?.location_lng;
+  const mapsHref = hasCoords
+    ? `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`
+    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings?.location_address || '')}`;
 
   return (
     <footer data-site-footer className="border-t border-border bg-footer text-footer-foreground mt-16">
@@ -101,6 +108,30 @@ export function PublicFooter({ navItems, categories, siteName, settings, lang, f
             </div>
           )}
         </div>
+
+        {settings?.location_address && (
+          <section aria-labelledby="visit-us" className="mb-8 grid gap-6 md:grid-cols-2 items-start">
+            <div>
+              <h3 id="visit-us" className="font-semibold text-sm mb-3 text-footer-foreground">{t.visitUs}</h3>
+              {settings.location_name && <p className="font-medium text-sm">{settings.location_name}</p>}
+              <address className="not-italic text-sm whitespace-pre-line mt-1">{settings.location_address}</address>
+              {settings.location_meeting_times && <p className="text-sm mt-2">{settings.location_meeting_times}</p>}
+              <a href={mapsHref} target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center min-h-[44px] mt-2 text-sm font-medium underline underline-offset-2">
+                {t.getDirections}
+              </a>
+            </div>
+            {hasCoords && (
+              <iframe
+                title={settings.location_name || t.visitUs}
+                src={`https://www.google.com/maps?q=${lat},${lng}&z=16&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-56 rounded-md border border-border bg-muted"
+              />
+            )}
+          </section>
+        )}
 
         <div data-footer-legal className="border-t border-border pt-6 text-xs text-center">
           {footerText || `© ${new Date().getFullYear()} ${siteName}. ${t.rightsReserved}`}

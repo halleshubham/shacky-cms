@@ -42,6 +42,12 @@ export interface SiteSettings {
   download_gate_title?: string;
   download_gate_intro?: string;
   download_gate_consent?: string;
+  /** Physical location shown as a "Visit us" block with a map in the footer. Empty address = hidden. */
+  location_name?: string;
+  location_address?: string;
+  location_meeting_times?: string;
+  location_lat?: string;
+  location_lng?: string;
   // Social links
   social_facebook?: string;
   social_instagram?: string;
