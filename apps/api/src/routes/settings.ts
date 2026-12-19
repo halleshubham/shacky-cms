@@ -43,6 +43,8 @@ const PUBLIC_KEYS = [
   'location_name', 'location_address', 'location_meeting_times', 'location_lat', 'location_lng',
   'social_facebook', 'social_instagram', 'social_whatsapp',
   'social_telegram', 'social_youtube', 'social_x',
+  'popup_enabled', 'popup_image', 'popup_alt', 'popup_title', 'popup_text', 'popup_cta_label', 'popup_cta_url',
+  'popup_size', 'popup_position', 'popup_delay', 'popup_id',
   'download_gate_form', 'download_gate_title', 'download_gate_intro', 'download_gate_consent',
 ];
 

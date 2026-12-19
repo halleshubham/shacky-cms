@@ -48,6 +48,22 @@ export interface SiteSettings {
   location_meeting_times?: string;
   location_lat?: string;
   location_lng?: string;
+  /** Announcement popup. Shown when popup_enabled === 'true' and it has an image, title or text. */
+  popup_enabled?: string;
+  popup_image?: string;
+  popup_alt?: string;
+  popup_title?: string;
+  popup_text?: string;
+  popup_cta_label?: string;
+  popup_cta_url?: string;
+  /** sm | md | lg */
+  popup_size?: string;
+  /** center | bottom-right | bottom-left | top-right | top-left */
+  popup_position?: string;
+  /** Seconds after page load. */
+  popup_delay?: string;
+  /** Change to re-show the popup to visitors who already closed the previous one. */
+  popup_id?: string;
   // Social links
   social_facebook?: string;
   social_instagram?: string;
