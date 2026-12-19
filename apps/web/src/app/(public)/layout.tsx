@@ -1,6 +1,8 @@
 import Script from 'next/script';
 import { PublicHeader } from '@/components/public/PublicHeader';
 import { PublicFooter } from '@/components/public/PublicFooter';
+import { EventPopup } from '@/components/public/EventPopup';
+import { pick } from '@/lib/popup';
 import { DownloadGate } from '@/components/public/DownloadGate';
 import { getSiteSettings } from '@/lib/site-settings';
 import { uiStrings } from '@/lib/ui-strings';
@@ -59,6 +61,22 @@ export default async function PublicLayout({ children }: { children: React.React
           title={settings.download_gate_title}
           intro={settings.download_gate_intro}
           consent={settings.download_gate_consent}
+          lang={settings.site_lang}
+        />
+      )}
+
+      {settings.popup_enabled === 'true' && (settings.popup_image?.trim() || settings.popup_title?.trim() || settings.popup_text?.trim()) && (
+        <EventPopup
+          image={settings.popup_image?.trim() || undefined}
+          alt={settings.popup_alt?.trim()}
+          title={settings.popup_title?.trim()}
+          text={settings.popup_text?.trim()}
+          ctaLabel={settings.popup_cta_label?.trim()}
+          ctaUrl={settings.popup_cta_url?.trim()}
+          size={pick(settings.popup_size, ['sm', 'md', 'lg'] as const, 'md')}
+          position={pick(settings.popup_position, ['center', 'bottom-right', 'bottom-left', 'top-right', 'top-left'] as const, 'center')}
+          delay={Number.isFinite(Number(settings.popup_delay)) && settings.popup_delay ? Number(settings.popup_delay) : 1.2}
+          id={settings.popup_id?.trim()}
           lang={settings.site_lang}
         />
       )}

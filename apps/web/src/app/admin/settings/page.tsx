@@ -86,6 +86,8 @@ export default function SettingsPage() {
   const [fontBodySize, setFontBodySize] = useState('');
   const [siteLang, setSiteLang] = useState('en');
   const [footerText, setFooterText] = useState('');
+  const [popup, setPopup] = useState({ enabled: false, image: '', alt: '', title: '', text: '', ctaLabel: '', ctaUrl: '', size: 'md', position: 'center', delay: '', id: '' });
+  const setPop = (k: keyof typeof popup, v: string | boolean) => setPopup((p) => ({ ...p, [k]: v }));
   const [locName, setLocName] = useState('');
   const [locAddress, setLocAddress] = useState('');
   const [locTimes, setLocTimes] = useState('');
@@ -192,6 +194,8 @@ export default function SettingsPage() {
       setFontBodySize(s.font_body_size || '');
       setSiteLang(s.site_lang || 'en');
       setFooterText(s.footer_text || '');
+      setPopup({ enabled: s.popup_enabled === 'true', image: s.popup_image || '', alt: s.popup_alt || '', title: s.popup_title || '', text: s.popup_text || '',
+        ctaLabel: s.popup_cta_label || '', ctaUrl: s.popup_cta_url || '', size: s.popup_size || 'md', position: s.popup_position || 'center', delay: s.popup_delay || '', id: s.popup_id || '' });
       setLocName(s.location_name || '');
       setLocAddress(s.location_address || '');
       setLocTimes(s.location_meeting_times || '');
@@ -282,6 +286,17 @@ export default function SettingsPage() {
         font_body_size: fontBodySize.trim(),
         site_lang: siteLang,
         footer_text: footerText,
+        popup_enabled: String(popup.enabled),
+        popup_image: popup.image.trim(),
+        popup_alt: popup.alt.trim(),
+        popup_title: popup.title.trim(),
+        popup_text: popup.text.trim(),
+        popup_cta_label: popup.ctaLabel.trim(),
+        popup_cta_url: popup.ctaUrl.trim(),
+        popup_size: popup.size,
+        popup_position: popup.position,
+        popup_delay: popup.delay.trim(),
+        popup_id: popup.id.trim(),
         location_name: locName.trim(),
         location_address: locAddress.trim(),
         location_meeting_times: locTimes.trim(),
@@ -739,6 +754,59 @@ export default function SettingsPage() {
                 <Label htmlFor="footer-text" className="text-xs">Footer text</Label>
                 <Input id="footer-text" value={footerText} onChange={(e) => setFooterText(e.target.value)}
                   placeholder="Leave blank for “© year Site name. All rights reserved.”" className="text-sm" />
+              </div>
+              <div className="space-y-3 rounded-md border border-border p-3">
+                <p className="text-xs font-medium">Announcement popup</p>
+                <label className="flex items-center gap-2 text-xs">
+                  <input type="checkbox" checked={popup.enabled} onChange={(e) => setPop('enabled', e.target.checked)} />
+                  Show the popup on the public site
+                </label>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="space-y-1">
+                    <Label htmlFor="popup-image" className="text-xs">Poster image URL (optional)</Label>
+                    <Input id="popup-image" value={popup.image} onChange={(e) => setPop('image', e.target.value)} placeholder="/popups/event.jpg or a Media Library URL" className="text-sm" />
+                  </div>
+                  <div className="space-y-1">
+                    <Label htmlFor="popup-alt" className="text-xs">Poster description (for screen readers)</Label>
+                    <Input id="popup-alt" value={popup.alt} onChange={(e) => setPop('alt', e.target.value)} placeholder="" className="text-sm" />
+                  </div>
+                  <div className="space-y-1">
+                    <Label htmlFor="popup-title" className="text-xs">Title (optional)</Label>
+                    <Input id="popup-title" value={popup.title} onChange={(e) => setPop('title', e.target.value)} placeholder="" className="text-sm" />
+                  </div>
+                  <div className="space-y-1">
+                    <Label htmlFor="popup-id" className="text-xs">Popup version</Label>
+                    <Input id="popup-id" value={popup.id} onChange={(e) => setPop('id', e.target.value)} placeholder="e.g. jan-2027-camp" className="text-sm" />
+                  </div>
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="popup-text" className="text-xs">Text (optional)</Label>
+                  <textarea id="popup-text" value={popup.text} onChange={(e) => setPop('text', e.target.value)} rows={3}
+                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm" />
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="space-y-1">
+                    <Label htmlFor="popup-cta-label" className="text-xs">Button label (optional)</Label>
+                    <Input id="popup-cta-label" value={popup.ctaLabel} onChange={(e) => setPop('ctaLabel', e.target.value)} placeholder="Register now" className="text-sm" />
+                  </div>
+                  <div className="space-y-1">
+                    <Label htmlFor="popup-cta-url" className="text-xs">Link (button and poster)</Label>
+                    <Input id="popup-cta-url" value={popup.ctaUrl} onChange={(e) => setPop('ctaUrl', e.target.value)} placeholder="https://… or /page-slug" className="text-sm" />
+                  </div>
+                  <div className="space-y-1">
+                    <Label htmlFor="popup-size" className="text-xs">Size</Label>
+                    <select id="popup-size" value={popup.size} onChange={(e) => setPop('size', e.target.value)} className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm"><option value="sm">Small</option><option value="md">Medium</option><option value="lg">Large</option></select>
+                  </div>
+                  <div className="space-y-1">
+                    <Label htmlFor="popup-position" className="text-xs">Position</Label>
+                    <select id="popup-position" value={popup.position} onChange={(e) => setPop('position', e.target.value)} className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm"><option value="center">Centre (with dimmed backdrop)</option><option value="bottom-right">Bottom right</option><option value="bottom-left">Bottom left</option><option value="top-right">Top right</option><option value="top-left">Top left</option></select>
+                  </div>
+                  <div className="space-y-1">
+                    <Label htmlFor="popup-delay" className="text-xs">Show after (seconds)</Label>
+                    <Input id="popup-delay" value={popup.delay} onChange={(e) => setPop('delay', e.target.value)} placeholder="1.2" className="text-sm" />
+                  </div>
+                </div>
+                <p className="text-[11px] text-muted-foreground">Visitors see it once; closing it is remembered in their browser. Change the version to show it again (for example for a new poster). Corner positions don’t block the page.</p>
               </div>
               <div className="space-y-3 rounded-md border border-border p-3">
                 <p className="text-xs font-medium">“Visit us” block (footer + map)</p>
