@@ -214,7 +214,7 @@
   [data-theme='lokayat'] [data-header-search] { order: 4; flex-basis: 100%; }
 }
 @media (max-width: 1099px) { [data-theme='lokayat'] [data-header-brand] { font-size: 1.6rem; } }
-[data-theme='lokayat'] [data-mobile-menu] a { font-family: var(--font-ui); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.85rem; }
+[data-theme='lokayat'] [data-mobile-menu] :is(a, button[aria-expanded]) { font-family: var(--font-ui); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.85rem; }
 [data-theme='lokayat'] [data-header-search] input { border: var(--rule); border-radius: 0; }
 
 [data-theme='lokayat'] [data-site-main] { max-width: 76rem; padding-top: 2.5rem; padding-bottom: 3.5rem; }
@@ -526,7 +526,10 @@
 [data-theme='lokayat'] [data-header-tools] button { min-width: 2.75rem; min-height: 2.75rem; display: grid; place-items: center; }
 [data-theme='lokayat'] [data-header-brand] { min-height: 2.75rem; }
 [data-theme='lokayat'] [data-nav-link] { min-height: 2.5rem; display: inline-flex; align-items: center; }
-[data-theme='lokayat'] [data-mobile-menu] a { display: flex; align-items: center; min-height: 2.9rem; }
+[data-theme='lokayat'] [data-mobile-menu] :is(a, button[aria-expanded]) { display: flex; align-items: center; min-height: 2.9rem; }
+[data-theme='lokayat'] [data-mobile-menu] button[aria-expanded] { text-align: start; }
+/* Sub-links under an expanded group: sentence case so they read as children of the group */
+[data-theme='lokayat'] [data-mobile-menu] .border-l-2 a { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 0.95rem; }
 [data-theme='lokayat'] [data-site-footer] :is(li, p) a { display: inline-flex; align-items: center; min-height: 2.5rem; }
 [data-theme='lokayat'] [data-header-social] a { width: 2.5rem; height: 2.5rem; }
 [data-theme='lokayat'] [data-form] label:has(input) { display: flex; align-items: flex-start; gap: 0.6rem; min-height: 2.5rem; padding-block: 0.35rem; }
