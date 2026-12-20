@@ -90,7 +90,7 @@ export function EventPopup({ image, alt, title, text, ctaLabel, ctaUrl, size = '
       style={{ maxWidth: 'calc(100vw - 2rem)' }}>
       {/* 44px touch target around a small, quiet 28px disc */}
       <button ref={closeRef} type="button" onClick={dismiss} aria-label={closeLabel} data-popup-close
-        className="group absolute top-0.5 right-0.5 z-10 grid h-11 w-11 place-items-center focus-visible:outline-none">
+        className="group absolute top-0.5 right-0.5 z-10 grid h-11 w-11 place-items-center !outline-none focus:!outline-none focus-visible:!outline-none">
         <span className="grid h-7 w-7 place-items-center rounded-full bg-white/90 text-neutral-700 shadow-sm ring-1 ring-black/10 backdrop-blur transition group-hover:bg-white group-hover:text-black group-focus-visible:ring-2 group-focus-visible:ring-neutral-900">
           <X className="h-3.5 w-3.5" strokeWidth={1.75} />
         </span>
