@@ -806,7 +806,7 @@ export default function SettingsPage() {
                     <Input id="popup-delay" value={popup.delay} onChange={(e) => setPop('delay', e.target.value)} placeholder="1.2" className="text-sm" />
                   </div>
                 </div>
-                <p className="text-[11px] text-muted-foreground">Visitors see it once; closing it is remembered in their browser. Change the version to show it again (for example for a new poster). Corner positions don’t block the page.</p>
+                <p className="text-[11px] text-muted-foreground">Visitors see it once per browsing session: closing it hides it until they close the tab or browser, then it shows again on their next visit. Changing the version shows it again straight away to anyone who closed the old one. Corner positions don’t block the page.</p>
               </div>
               <div className="space-y-3 rounded-md border border-border p-3">
                 <p className="text-xs font-medium">“Visit us” block (footer + map)</p>

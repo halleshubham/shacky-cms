@@ -37,7 +37,7 @@ const PLACE: Record<PopupPosition, string> = {
 /**
  * Configurable announcement popup: optional poster image, title, text and a call-to-action button, in one of three
  * sizes and five positions. Centre shows a modal with a dimmed backdrop; the corner positions show a non-blocking card
- * so the page stays usable. Shown once per visitor per `id` (dismissal is remembered in this browser).
+ * so the page stays usable. Shown once per browser session (dismissal is remembered until the tab or browser is closed), and again for each new session.
  * On phones every position becomes a bottom sheet / centred card that fits the screen.
  */
 export function EventPopup({ image, alt, title, text, ctaLabel, ctaUrl, size = 'md', position = 'center', delay = 1.2, id, lang }: Props) {
@@ -47,7 +47,7 @@ export function EventPopup({ image, alt, title, text, ctaLabel, ctaUrl, size = '
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    try { if (localStorage.getItem(STORAGE) === key) return; } catch { /* storage blocked: still show */ }
+    try { if (sessionStorage.getItem(STORAGE) === key) return; } catch { /* storage blocked: still show */ }
     const timer = setTimeout(() => setOpen(true), Math.max(0, delay) * 1000);
     return () => clearTimeout(timer);
   }, [key, delay]);
@@ -70,7 +70,7 @@ export function EventPopup({ image, alt, title, text, ctaLabel, ctaUrl, size = '
 
   function dismiss() {
     setOpen(false);
-    try { localStorage.setItem(STORAGE, key); } catch { /* ignore */ }
+    try { sessionStorage.setItem(STORAGE, key); } catch { /* ignore */ }
   }
 
   if (!open) return null;
