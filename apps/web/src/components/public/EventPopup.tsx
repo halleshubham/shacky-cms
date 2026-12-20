@@ -88,9 +88,12 @@ export function EventPopup({ image, alt, title, text, ctaLabel, ctaUrl, size = '
     <div data-popup-card
       className={`relative bg-white text-neutral-900 shadow-2xl max-w-full max-h-[90vh] overflow-y-auto ${WIDTH[size]} ${modal ? '' : 'pointer-events-auto'}`}
       style={{ maxWidth: 'calc(100vw - 2rem)' }}>
-      <button ref={closeRef} type="button" onClick={dismiss} aria-label={closeLabel}
-        className="absolute top-2 right-2 z-10 grid h-11 w-11 place-items-center rounded-full bg-black/80 text-white shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
-        <X className="h-5 w-5" />
+      {/* 44px touch target around a small, quiet 28px disc */}
+      <button ref={closeRef} type="button" onClick={dismiss} aria-label={closeLabel} data-popup-close
+        className="group absolute top-0.5 right-0.5 z-10 grid h-11 w-11 place-items-center focus-visible:outline-none">
+        <span className="grid h-7 w-7 place-items-center rounded-full bg-white/90 text-neutral-700 shadow-sm ring-1 ring-black/10 backdrop-blur transition group-hover:bg-white group-hover:text-black group-focus-visible:ring-2 group-focus-visible:ring-neutral-900">
+          <X className="h-3.5 w-3.5" strokeWidth={1.75} />
+        </span>
       </button>
       {image && wrap(
         // eslint-disable-next-line @next/next/no-img-element
@@ -98,7 +101,7 @@ export function EventPopup({ image, alt, title, text, ctaLabel, ctaUrl, size = '
       )}
       {(title || text || (ctaLabel && ctaUrl)) && (
         <div className="p-4 space-y-2">
-          {title && <h2 className="text-lg font-bold leading-snug pr-10">{title}</h2>}
+          {title && <h2 className="text-lg font-bold leading-snug pr-8">{title}</h2>}
           {text && <p className="text-sm leading-relaxed whitespace-pre-line">{text}</p>}
           {ctaLabel && ctaUrl && (
             external
