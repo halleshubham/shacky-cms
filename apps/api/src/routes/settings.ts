@@ -39,7 +39,7 @@ const PUBLIC_KEYS = [
   'newsletter_tagline', 'newsletter_editors',
   'homepage_sections',
   'site_theme', 'font_heading', 'font_body', 'font_title_size', 'font_body_size', 'footer_text', 'footer_show_publication',
-  'google_tag_id', 'google_site_verification',
+  'google_tag_id', 'google_site_verification', 'adsense_client_id',
   'location_name', 'location_address', 'location_meeting_times', 'location_lat', 'location_lng',
   'social_facebook', 'social_instagram', 'social_whatsapp',
   'social_telegram', 'social_youtube', 'social_x',

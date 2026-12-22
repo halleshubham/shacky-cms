@@ -94,6 +94,7 @@ export default function SettingsPage() {
   const [locLat, setLocLat] = useState('');
   const [locLng, setLocLng] = useState('');
   const [googleTagId, setGoogleTagId] = useState('');
+  const [adsenseClientId, setAdsenseClientId] = useState('');
   const [googleVerification, setGoogleVerification] = useState('');
   const [footerShowPublication, setFooterShowPublication] = useState(true);
   const [gateForm, setGateForm] = useState('');
@@ -202,6 +203,7 @@ export default function SettingsPage() {
       setLocLat(s.location_lat || '');
       setLocLng(s.location_lng || '');
       setGoogleTagId(s.google_tag_id || '');
+      setAdsenseClientId(s.adsense_client_id || '');
       setGoogleVerification(s.google_site_verification || '');
       setFooterShowPublication(s.footer_show_publication !== 'false');
       setGateForm(s.download_gate_form || '');
@@ -303,6 +305,7 @@ export default function SettingsPage() {
         location_lat: locLat.trim(),
         location_lng: locLng.trim(),
         google_tag_id: googleTagId.trim(),
+        adsense_client_id: adsenseClientId.trim(),
         google_site_verification: googleVerification.trim(),
         footer_show_publication: String(footerShowPublication),
         download_gate_form: gateForm.trim(),
@@ -846,6 +849,11 @@ export default function SettingsPage() {
                   <Label htmlFor="google-verification" className="text-xs">Search Console verification</Label>
                   <Input id="google-verification" value={googleVerification} onChange={(e) => setGoogleVerification(e.target.value)} placeholder="token(s), comma separated" className="text-sm" />
                   <p className="text-[11px] text-muted-foreground">The content value of google-site-verification.</p>
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="adsense-client-id" className="text-xs">AdSense publisher ID</Label>
+                  <Input id="adsense-client-id" value={adsenseClientId} onChange={(e) => setAdsenseClientId(e.target.value)} placeholder="ca-pub-0000000000000000" className="text-sm" />
+                  <p className="text-[11px] text-muted-foreground">Loads the Google AdSense script on public pages (not the admin).</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
