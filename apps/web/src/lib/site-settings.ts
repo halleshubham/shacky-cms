@@ -25,6 +25,8 @@ export interface SiteSettings {
   google_tag_id?: string;
   /** Google Search Console verification token(s), comma or space separated. */
   google_site_verification?: string;
+  /** Google AdSense publisher id (ca-pub-…). Loads the AdSense script on public pages only. */
+  adsense_client_id?: string;
   nav_primary?: NavItem[];
   nav_secondary?: NavItem[];
   translation_enabled?: boolean;

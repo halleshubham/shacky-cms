@@ -27,6 +27,8 @@ export default async function PublicLayout({ children }: { children: React.React
 
   const tagId = /^[A-Za-z]{1,3}-[A-Za-z0-9]{4,20}$/.test((settings.google_tag_id || '').trim()) ? settings.google_tag_id!.trim() : '';
 
+  const adsenseId = /^ca-pub-\d{10,20}$/.test((settings.adsense_client_id || '').trim()) ? settings.adsense_client_id!.trim() : '';
+
   const typoCss = typographyCss(settings);
 
   return (
@@ -79,6 +81,12 @@ export default async function PublicLayout({ children }: { children: React.React
           id={settings.popup_id?.trim()}
           lang={settings.site_lang}
         />
+      )}
+
+      {adsenseId && (
+        // Plain server-rendered tag (not next/script) so AdSense's crawler sees it in the initial HTML.
+        // eslint-disable-next-line @next/next/no-sync-scripts
+        <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`} crossOrigin="anonymous" />
       )}
 
       {tagId && (
